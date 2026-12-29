@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jelajah Bentuk Aljabar — Eksplorasi dan Pembuktian</title>
+<style>
+:root{--navy:#183153;--blue:#2563eb;--teal:#0f766e;--gold:#f4b942;--ink:#243247;--muted:#64748b;--bg:#f4f7fb;--line:#dbe4ef;--white:#fff;--good:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.55}
+header{background:linear-gradient(120deg,#183153,#2563eb);color:white;padding:30px 18px}
+.wrap{max-width:1050px;margin:auto;padding:0 16px}header h1{margin:0 0 8px;font-size:clamp(25px,4vw,38px)}header p{margin:0;max-width:760px;color:#e7efff}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab{border:1px solid var(--line);background:white;color:var(--navy);padding:10px 14px;border-radius:999px;cursor:pointer;font-weight:700}.tab.active{background:var(--navy);color:white}
+main{padding:8px 0 40px}.panel{display:none}.panel.active{display:block}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 5px 18px #1831530a}
+h2{color:var(--navy);margin-top:0}h3{color:var(--teal);margin-bottom:8px}.muted{color:var(--muted)}.math{font-family:Georgia,serif;font-size:1.3rem;background:#f1f6ff;border-left:4px solid var(--blue);padding:12px;border-radius:8px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.field label{display:block;font-weight:700;margin-bottom:5px}.field input{width:100%;padding:10px;border:1px solid #bdcadd;border-radius:9px;font-size:1rem}.btn{background:var(--blue);color:white;border:0;border-radius:9px;padding:11px 16px;font-weight:700;cursor:pointer;margin:5px 5px 5px 0}.btn.secondary{background:#e8eef8;color:var(--navy)}.btn.teal{background:var(--teal)}.result{padding:13px;border-radius:10px;background:#eef6ff;margin-top:12px}.good{color:var(--good);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.steps li{margin:8px 0}.question{padding:14px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;margin:12px 0}.answer{display:block;margin:7px 0}.answer input{margin-right:8px}
+footer{text-align:center;color:var(--muted);padding:22px;font-size:.9rem}
+svg{max-width:100%;height:auto}.bar{fill:#bfdbfe;stroke:#2563eb;stroke-width:2}.subbar{fill:#99f6e4;stroke:#0f766e;stroke-width:2}
+@media(max-width:600px){.card{padding:15px}.tab{font-size:.9rem;padding:9px 11px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Jelajah Bentuk Aljabar</h1>
+<p>Media pembelajaran interaktif untuk menemukan pola, menguji dugaan, dan memahami pembuktian sifat-sifat bentuk aljabar.</p>
+</div></header>
+<main class="wrap">
+<nav aria-label="Menu media">
+<button class="tab active" data-tab="mulai">Mulai</button>
+<button class="tab" data-tab="eksplorasi">Eksplorasi</button>
+<button class="tab" data-tab="distributif">Model Luas</button>
+<button class="tab" data-tab="pembuktian">Pembuktian</button>
+<button class="tab" data-tab="tantangan">Tantangan</button>
+</nav>
+
+<section id="mulai" class="panel active">
+<div class="card">
+<h2>Selamat datang, Penjelajah Aljabar!</h2>
+<p>Di media ini kamu tidak hanya menghafal rumus. Kamu akan melakukan empat tahap berpikir matematis:</p>
+<div class="grid">
+<div class="question"><h3>1. Amati</h3>Perhatikan pola dari contoh dan model.</div>
+<div class="question"><h3>2. Uji</h3>Ubah nilai variabel dan periksa hasilnya.</div>
+<div class="question"><h3>3. Buat dugaan</h3>Nyatakan aturan yang menurutmu berlaku.</div>
+<div class="question"><h3>4. Buktikan</h3>Gunakan sifat operasi bilangan untuk menjelaskan mengapa aturan berlaku secara umum.</div>
+</div>
+<h3>Tujuan pembelajaran</h3>
+<ul><li>Mengidentifikasi variabel, koefisien, konstanta, dan suku sejenis.</li><li>Menemukan pola penjumlahan suku sejenis.</li><li>Memahami sifat distributif melalui model luas.</li><li>Membedakan pengujian contoh dengan pembuktian umum.</li></ul>
+<p class="math">Ingat: beberapa contoh yang benar dapat mendukung dugaan, tetapi belum cukup untuk membuktikan pernyataan untuk semua nilai.</p>
+</div>
+</section>
+
+<section id="eksplorasi" class="panel">
+<div class="card">
+<h2>Eksplorasi 1 — Suku sejenis</h2>
+<p>Ubah nilai koefisien dan variabel. Amati apakah menjumlahkan suku sejenis sama dengan menjumlahkan koefisiennya.</p>
+<div class="grid">
+<div class="field"><label for="a">Koefisien a</label><input id="a" type="number" value="3"></div>
+<div class="field"><label for="b">Koefisien b</label><input id="b" type="number" value="5"></div>
+<div class="field"><label for="x">Nilai x</label><input id="x" type="number" value="2"></div>
+</div>
+<button class="btn" onclick="ujiSuku()">Uji nilai</button>
+<div id="sukuHasil" class="result" aria-live="polite">Tekan “Uji nilai” untuk membandingkan kedua bentuk.</div>
+<h3>Pertanyaan penemuan</h3>
+<ol><li>Apakah hasilnya tetap sama ketika nilai a, b, dan x diubah?</li><li>Bagian mana yang sama pada suku 3x dan 5x?</li><li>Bagaimana kamu menuliskan dugaan umumnya?</li></ol>
+<div class="math">ax + bx = (a+b)x</div>
+<p class="muted">Petunjuk: x merupakan faktor yang sama. Gunakan sifat distributif untuk mengeluarkan faktor x.</p>
+</div>
+<div class="card">
+<h2>Eksplorasi 2 — Contoh penyangkal</h2>
+<p>Uji pernyataan: <strong>x + 2 = 2x</strong> untuk semua bilangan x.</p>
+<div class="field"><label for="counterX">Pilih nilai x</label><input id="counterX" type="number" value="3"></div>
+<button class="btn" onclick="ujiPenyangkal()">Periksa pernyataan</button>
+<div id="counterResult" class="result" aria-live="polite">Masukkan nilai lalu periksa.</div>
+<p><strong>Renungkan:</strong> Jika ditemukan satu nilai yang membuat pernyataan salah, apakah pernyataan “untuk semua x” masih benar?</p>
+</div>
+</section>
+
+<section id="distributif" class="panel">
+<div class="card">
+<h2>Eksplorasi 3 — Sifat distributif dengan model luas</h2>
+<p>Persegi panjang besar memiliki tinggi a dan lebar (b+c). Luas seluruh persegi panjang dapat dihitung sebagai satu bagian besar atau dua bagian kecil.</p>
+<div class="grid">
+<div class="field"><label for="heightA">Tinggi a</label><input id="heightA" type="number" min="1" max="10" value="3"></div>
+<div class="field"><label for="widthB">Lebar bagian b</label><input id="widthB" type="number" min="1" max="10" value="4"></div>
+<div class="field"><label for="widthC">Lebar bagian c</label><input id="widthC" type="number" min="1" max="10" value="2"></div>
+</div>
+<button class="btn teal" onclick="gambarLuas()">Tampilkan model luas</button>
+<div class="result" id="areaResult" aria-live="polite">Ubah nilai lalu tampilkan modelnya.</div>
+<svg id="areaSvg" viewBox="0 0 620 230" role="img" aria-label="Model luas persegi panjang yang dibagi menjadi dua bagian">
+<rect x="40" y="35" width="360" height="135" class="bar"/>
+<rect x="40" y="35" width="240" height="135" class="subbar"/>
+<line x1="280" y1="35" x2="280" y2="170" stroke="#0f766e" stroke-width="2"/>
+<text x="160" y="105" text-anchor="middle" font-size="20" fill="#183153">ab</text>
+<text x="340" y="105" text-anchor="middle" font-size="20" fill="#183153">ac</text>
+<text x="220" y="205" text-anchor="middle" font-size="15" fill="#183153">b + c</text>
+<text x="20" y="105" text-anchor="middle" font-size="15" fill="#183153">a</text>
+</svg>
+<p class="math">Luas seluruh = a(b+c)<br>Luas bagian = ab + ac<br>Jadi, a(b+c) = ab + ac</p>
+<p class="muted">Model luas membantu melihat mengapa bentuk tersebut setara. Pembuktian simbolik di bagian berikut menjelaskan aturan untuk semua bilangan yang sesuai.</p>
+</div>
+</section>
+
+<section id="pembuktian" class="panel">
+<div class="card">
+<h2>Dari dugaan menuju pembuktian</h2>
+<h3>Pembuktian sifat distributif</h3>
+<p>Kita ingin membuktikan bahwa untuk bilangan a, b, dan c berlaku:</p>
+<div class="math">a(b+c)=ab+ac</div>
+<ol class="steps">
+<li><strong>Mulai dari bentuk perkalian.</strong><br>a(b+c) berarti a dikalikan dengan jumlah b dan c.</li>
+<li><strong>Gunakan definisi penjumlahan dan sifat distributif perkalian terhadap penjumlahan.</strong><br>Perkalian a didistribusikan ke setiap suku di dalam kurung.</li>
+<li><strong>Hasilnya.</strong><br><span class="math">a(b+c)=a·b+a·c=ab+ac</span></li>
+</ol>
+<p class="good">Kesimpulan: kesetaraan berlaku berdasarkan sifat distributif, bukan hanya karena beberapa contoh angka menghasilkan nilai yang sama.</p>
+<h3>Pembuktian penjumlahan suku sejenis</h3>
+<div class="math">ax+bx=(a+b)x</div>
+<p>Karena perkalian bersifat komutatif, ax = xa dan bx = xb. Maka:</p>
+<div class="math">ax+bx = xa+xb = (a+b)x</div>
+<p>Langkah terakhir menggunakan sifat distributif dengan arah sebaliknya (memfaktorkan x).</p>
+<h3>Bedakan tiga hal berikut</h3>
+<ul><li><strong>Contoh:</strong> memeriksa aturan pada nilai tertentu.</li><li><strong>Dugaan:</strong> aturan yang diperkirakan berlaku berdasarkan pola.</li><li><strong>Bukti:</strong> alasan logis menggunakan definisi atau sifat matematika yang menjamin aturan berlaku pada seluruh cakupan yang dinyatakan.</li></ul>
+</div>
+</section>
+
+<section id="tantangan" class="panel">
+<div class="card">
+<h2>Tantangan pemahaman</h2>
+<p>Pilih jawaban terbaik. Setelah menjawab, tekan Periksa jawaban.</p>
+<div class="question"><strong>1. Sederhanakan 4x + 7x.</strong>
+<label class="answer"><input type="radio" name="q1" value="a">11</label>
+<label class="answer"><input type="radio" name="q1" value="b">11x</label>
+<label class="answer"><input type="radio" name="q1" value="c">28x</label></div>
+<div class="question"><strong>2. Bentuk yang setara dengan 3(y+2) adalah ...</strong>
+<label class="answer"><input type="radio" name="q2" value="a">3y+2</label>
+<label class="answer"><input type="radio" name="q2" value="b">3y+6</label>
+<label class="answer"><input type="radio" name="q2" value="c">y+6</label></div>
+<div class="question"><strong>3. Mengapa menguji x=1, x=2, dan x=3 belum membuktikan pernyataan untuk semua x?</strong>
+<label class="answer"><input type="radio" name="q3" value="a">Karena hanya memeriksa beberapa nilai tertentu</label>
+<label class="answer"><input type="radio" name="q3" value="b">Karena angka tidak boleh digunakan</label>
+<label class="answer"><input type="radio" name="q3" value="c">Karena semua contoh pasti salah</label></div>
+<div class="question"><strong>4. Satu contoh yang membuat pernyataan “untuk semua x” salah disebut ...</strong>
+<label class="answer"><input type="radio" name="q4" value="a">Koefisien</label>
+<label class="answer"><input type="radio" name="q4" value="b">Contoh penyangkal</label>
+<label class="answer"><input type="radio" name="q4" value="c">Suku sejenis</label></div>
+<div class="question"><strong>5. Langkah utama untuk membuktikan a(b+c)=ab+ac adalah menggunakan ...</strong>
+<label class="answer"><input type="radio" name="q5" value="a">Sifat distributif</label>
+<label class="answer"><input type="radio" name="q5" value="b">Pengurangan</label>
+<label class="answer"><input type="radio" name="q5" value="c">Pembagian</label></div>
+<button class="btn" onclick="nilaiKuis()">Periksa jawaban</button>
+<button class="btn secondary" onclick="ulangKuis()">Ulangi</button>
+<div id="score" class="result" aria-live="polite">Skor akan muncul di sini.</div>
+</div>
+<div class="card">
+<h2>Refleksi siswa</h2>
+<p>Lengkapi kalimat berikut di buku catatanmu:</p>
+<ol><li>Hari ini saya menemukan bahwa ...</li><li>Dugaan saya adalah ...</li><li>Alasan matematis yang mendukung dugaan saya yaitu ...</li><li>Perbedaan menguji contoh dan membuktikan adalah ...</li></ol>
+<p class="muted">Diskusikan jawabanmu dengan guru atau teman. Pembuktian harus memiliki alasan yang dapat diperiksa, bukan sekadar menyatakan “karena hasilnya sama”.</p>
+</div>
+</section>
+</main>
+<footer>Jelajah Bentuk Aljabar • Media pembelajaran interaktif • Materi dapat digunakan untuk belajar mandiri dan diskusi kelas.</footer>
+<script>
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+ document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active');document.getElementById(btn.dataset.tab).classList.add('active');
+}));
+function num(id){const v=Number(document.getElementById(id).value);return Number.isFinite(v)?v:0}
+function ujiSuku(){let a=num('a'),b=num('b'),x=num('x'),left=a*x+b*x,right=(a+b)*x;
+document.getElementById('sukuHasil').innerHTML=`<strong>Ruas kiri:</strong> (${a}×${x}) + (${b}×${x}) = ${left}<br><strong>Ruas kanan:</strong> (${a}+${b})×${x} = ${right}<br><span class="${left===right?'good':'bad'}">${left===right?'Hasil kedua ruas sama untuk nilai yang diuji.':'Periksa kembali perhitungan.'}</span><br><br><strong>Makna:</strong> contoh ini mendukung dugaan ax+bx=(a+b)x. Untuk membuktikan secara umum, gunakan sifat distributif.`;
+}
+function ujiPenyangkal(){let x=num('counterX'),l=x+2,r=2*x;document.getElementById('counterResult').innerHTML=`Untuk x=${x}:<br>x+2 = ${l}<br>2x = ${r}<br><strong class="${l===r?'good':'bad'}">${l===r?'Kedua sisi sama pada nilai ini. Ini belum membuktikan pernyataan untuk semua x.':'Kedua sisi berbeda. Nilai ini menjadi contoh penyangkal, sehingga pernyataan untuk semua x salah.'}</strong>`;}
+function gambarLuas(){let a=Math.max(1,Math.min(10,num('heightA'))),b=Math.max(1,Math.min(10,num('widthB'))),c=Math.max(1,Math.min(10,num('widthC')));
+let scale=26,baseX=45,baseY=35,h=a*scale,w1=b*scale,w2=c*scale;
+document.getElementById('areaSvg').innerHTML=`<rect x="${baseX}" y="${baseY}" width="${w1}" height="${h}" class="subbar"/><rect x="${baseX+w1}" y="${baseY}" width="${w2}" height="${h}" class="bar"/><line x1="${baseX+w1}" y1="${baseY}" x2="${baseX+w1}" y2="${baseY+h}" stroke="#0f766e" stroke-width="2"/><text x="${baseX+w1/2}" y="${baseY+h/2}" text-anchor="middle" font-size="18" fill="#183153">ab</text><text x="${baseX+w1+w2/2}" y="${baseY+h/2}" text-anchor="middle" font-size="18" fill="#183153">ac</text><text x="${baseX+(w1+w2)/2}" y="${baseY+h+28}" text-anchor="middle" font-size="15" fill="#183153">b+c = ${b+c}</text><text x="20" y="${baseY+h/2}" text-anchor="middle" font-size="15" fill="#183153">a=${a}</text>`;
+document.getElementById('areaResult').innerHTML=`Luas seluruh = ${a}×(${b}+${c}) = ${a*(b+c)}<br>Luas bagian pertama + kedua = (${a}×${b}) + (${a}×${c}) = ${a*b}+${a*c} = ${a*b+a*c}<br><strong class="good">Kedua cara menghitung luas memberikan hasil yang sama.</strong>`;
+}
+function nilaiKuis(){const key={q1:'b',q2:'b',q3:'a',q4:'b',q5:'a'};let score=0,answered=0;for(let q in key){let v=document.querySelector(`input[name="${q}"]:checked`);if(v){answered++;if(v.value===key[q])score++;}}let el=document.getElementById('score');el.innerHTML=`Kamu menjawab ${answered} dari 5 soal.<br><strong>Skor: ${score*20}/100</strong><br>${answered<5?'Lengkapi semua soal untuk memperoleh skor penuh.':score===5?'Hebat! Kamu memahami konsep dan pembuktiannya.':'Pelajari kembali bagian yang belum tepat, lalu coba lagi.'}`;}
+function ulangKuis(){document.querySelectorAll('#tantangan input[type=radio]').forEach(x=>x.checked=false);document.getElementById('score').textContent='Skor akan muncul di sini.';}
+gambarLuas();
+</script>
+</body>
+</html>
